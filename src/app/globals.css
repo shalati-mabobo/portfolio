@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS — Shalati Mabobo / Creative Technologist Studio
+   ============================================================ */
+:root {
+  /* Surfaces — midnight studio, not pure black */
+  --bg-void: #05060f;
+  --bg-surface: #0b0e22;
+  --bg-surface-2: #121734;
+  --bg-surface-3: #1a2044;
+
+  /* Signal colours — technology, not neon */
+  --electric-blue: #3e7bfa;
+  --deep-cyan: #22d3ee;
+  --royal-purple: #7c4dff;
+  --violet: #b794f6;
+  --soft-gold: #f2c572;
+  --silver: #b9c0d4;
+
+  /* Text */
+  --text-primary: #f4f6fb;
+  --text-secondary: #aab0c6;
+  --text-muted: #6b7191;
+
+  /* Lines / glass */
+  --line: rgba(180, 190, 230, 0.14);
+  --line-strong: rgba(180, 190, 230, 0.28);
+  --glass-fill: rgba(18, 23, 52, 0.55);
+
+  /* Signature gradient — the "portal" */
+  --gradient-portal: linear-gradient(
+    135deg,
+    var(--electric-blue) 0%,
+    var(--deep-cyan) 45%,
+    var(--royal-purple) 100%
+  );
+  --gradient-portal-soft: linear-gradient(
+    135deg,
+    rgba(62, 123, 250, 0.35) 0%,
+    rgba(34, 211, 238, 0.25) 45%,
+    rgba(124, 77, 255, 0.35) 100%
+  );
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@theme inline {
+  --color-void: var(--bg-void);
+  --color-surface: var(--bg-surface);
+  --color-surface-2: var(--bg-surface-2);
+  --color-surface-3: var(--bg-surface-3);
+  --color-electric: var(--electric-blue);
+  --color-cyan: var(--deep-cyan);
+  --color-purple: var(--royal-purple);
+  --color-violet: var(--violet);
+  --color-gold: var(--soft-gold);
+  --color-silver: var(--silver);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: auto;
+  background: var(--bg-void);
+}
+
+body {
+  position: relative;
+  background: var(--bg-void);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(62, 123, 250, 0.16), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(124, 77, 255, 0.14), transparent),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(34, 211, 238, 0.08), transparent);
+}
+
+/* Fine film-grain overlay for a premium, non-flat surface */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--royal-purple);
+  color: var(--text-primary);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-surface-3);
+  border-radius: 8px;
+  border: 2px solid var(--bg-void);
+}
+
+/* Visible keyboard focus, always */
+:focus-visible {
+  outline: 2px solid var(--deep-cyan);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.glass {
+  background: var(--glass-fill);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--line);
+}
+
+.text-gradient {
+  background: var(--gradient-portal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.corner-frame {
+  position: relative;
+}
+.corner-frame::before,
+.corner-frame::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--deep-cyan);
+  opacity: 0.85;
+}
+.corner-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.corner-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
