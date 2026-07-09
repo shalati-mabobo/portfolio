@@ -18,7 +18,7 @@ function ArchitecturePanel() {
         </div>
       ))}
       <div className="mt-4 rounded-md border border-line px-3 py-2 text-muted">
-        <span className="text-cyan"><a href="https://github.com/shalati-mabobo/financial-system-api.git"> walkthrough the project----</a></span>
+        <span className="text-cyan"><a href="https://github.com/shalati-mabobo/financial-system-api.git"> walkthrou1gh the project----</a></span>
       </div>
     </div>
   );
