@@ -109,10 +109,15 @@ export default function Hero() {
             <div className="absolute -inset-2 rounded-[32px] bg-cyan-500/20 blur-2xl"></div>
              {/*image frame*/}
              <div  className="relative overflow-hidden rounded-[32px] border border-cyan-400/30 bg-[#0B1020] p-2 shadow-[0_0_40px_rgba(0,255,255,0.25)]">
-            <img src="/profile.jpeg"
-             alt="shalati mabobo" 
-             className="h-full w-full rounded-[24px] object-cover"
-            />
+            <Image
+              src="/profile.jpeg"
+              alt="shalati mabobo"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 40vw"
+              className="rounded-[24px] object-cover"
+              unoptimized
+              />
              <div className="absolute -inset-1 bg-gradient-to-t from-slate-950/60 via-transparent to cyan-500/10"></div>
             
             </div>

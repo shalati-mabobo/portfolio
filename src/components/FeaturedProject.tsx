@@ -26,15 +26,16 @@ export default function FeaturedProject() {
           className="corner-frame relative overflow-hidden rounded-3xl"
         >
           {/* Clearly marked placeholder — replace with real render / capture */}
-<Image
-            src="/marabastad.png"
-            alt="marabastad vr project"
-            fill
-            sizes="(max-width: 768px) 100vw, 70vw"
-            className="object-cover"
-            unoptimized
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via -transparent to-transparent"></div>
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl sm:aspect-[16/8]">
+            <Image
+              src="/marabastad.png"
+              alt="marabastad vr project"
+              fill
+              sizes="(max-width: 768px) 100vw, 70vw"
+              className="object-cover"
+              unoptimized
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
           </div>
 
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void via-void/10 to-transparent" />
