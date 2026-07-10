@@ -1,1 +1,1 @@
-@AGENTS.md
+git@AGENTS.md

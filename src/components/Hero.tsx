@@ -105,23 +105,20 @@ export default function Hero() {
           className="relative mx-auto w-full max-w-sm lg:max-w-none"
         >
           <div className="corner-frame relative aspect-[4/5] w-full overflow-hidden rounded-2xl">
-          <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
-            {/*outer glow */}
-            <div className="absolute -inset-2 rounded-[32px] bg-cyan-500/20 blur-2xl"></div>
-             {/*image frame*/}
-             <div  className="relative overflow-hidden rounded-[32px] border border-cyan-400/30 bg-[#0B1020] p-2 shadow-[0_0_40px_rgba(0,255,255,0.25)]">
-            <Image
-              src={withBasePath("/profile.jpeg")}
-              alt="shalati mabobo"
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 40vw"
-              className="rounded-[24px] object-cover"
-              unoptimized
-              />
-             <div className="absolute -inset-1 bg-gradient-to-t from-slate-950/60 via-transparent to cyan-500/10"></div>
-            
-            </div>
+            <div className="absolute inset-0 rounded-[32px] bg-[#0B1020] p-2 shadow-[0_0_40px_rgba(0,255,255,0.25)]">
+              <div className="absolute inset-0 rounded-[32px] bg-cyan-500/20 blur-2xl opacity-20"></div>
+              <div className="relative h-full w-full overflow-hidden rounded-[24px]">
+                <Image
+                  src={withBasePath("/profile.jpeg")}
+                  alt="shalati mabobo"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 40vw"
+                  className="object-cover"
+                  unoptimized
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-cyan-500/10" />
+              </div>
             </div>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-void/80 to-transparent" />
           </div>
