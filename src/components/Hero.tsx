@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { withBasePath } from "@/lib/paths";
 
 const PortalScene = dynamic(() => import("@/components/canvas/PortalScene"), {
   ssr: false,
@@ -110,7 +111,7 @@ export default function Hero() {
              {/*image frame*/}
              <div  className="relative overflow-hidden rounded-[32px] border border-cyan-400/30 bg-[#0B1020] p-2 shadow-[0_0_40px_rgba(0,255,255,0.25)]">
             <Image
-              src="/profile.jpeg"
+              src={withBasePath("/profile.jpeg")}
               alt="shalati mabobo"
               fill
               priority

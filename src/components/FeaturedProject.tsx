@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { featuredProject } from "@/data/content";
 import Image from "next/image";
+import { withBasePath } from "@/lib/paths";
 
 export default function FeaturedProject() {
   return (
@@ -28,7 +29,7 @@ export default function FeaturedProject() {
           {/* Clearly marked placeholder — replace with real render / capture */}
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl sm:aspect-[16/8]">
             <Image
-              src="/marabastad.png"
+              src={withBasePath("/marabastad.png")}
               alt="marabastad vr project"
               fill
               sizes="(max-width: 768px) 100vw, 70vw"
